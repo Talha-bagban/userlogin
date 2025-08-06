@@ -1,0 +1,393 @@
+<div class="container-fluid">
+    <div class="row text-end mt-4">
+        <div class="col-md-12">
+            <button class="btn expanbtn me-2" (click)="isAllPanelCollapsed = !isAllPanelCollapsed"
+                [ngClass]="isAllPanelCollapsed ? 'expanbtn' : 'btn-successs' ">
+                {{isAllPanelCollapsed ? 'Expand All' : 'Close All'}} </button>
+            <p-button (onClick)="configPanel.toggle($event)" icon="pi pi-objects-column" label="Radio"
+                styleClass="config" />
+            <p-overlayPanel #configPanel>
+                <div class="flex flex-column gap-3 w-25rem">
+                    <div class="card-header">
+                        <h4 class="font-medium text-900 block mb-2">Configuration</h4>
+                        <hr>
+                    </div>
+                    <!-- <div class="card-body pb-0">
+                                <div *ngFor="let item of dashboardConfigs | keyvalue; trackBy: trackByKey"
+                                    class="d-flex mb-4 align-items-center">
+                                    <p-inputSwitch [id]="item.key" [inputId]="item.key" [name]="item.key"
+                                        [ngModel]="dashboardConfigs[item.key]"
+                                        (ngModelChange)="onDashboardConfigChange(item.key, $event)" />
+                                    <h6 class="ms-3 mb-0">
+                                        {{ dashboardConfigsEnum[item.key] }}
+                                    </h6>
+                                </div>
+                            </div> -->
+                    <div class="card-body pb-0">
+                        <div *ngFor="let key of dashboardConfigArray; trackBy: trackByKey"
+                            class="d-flex mb-4 align-items-center">
+                            <p-inputSwitch styleClass="config_radioBtn" [id]="key" [inputId]="key" [name]="key"
+                                [ngModel]="dashboardConfigs[key]"
+                                (ngModelChange)="onDashboardConfigChange(key, $event)" />
+
+                            <h6 class="ms-3 mb-0">
+                                {{ dashboardConfigsEnum[key] }}
+                            </h6>
+                        </div>
+                    </div>
+
+                </div>
+            </p-overlayPanel>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.leaves">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                            context: {
+                    card_header: 'Leaves',
+                    card_headerIcon: 'pi-briefcase',
+                    card_bodyTpl: leaveBodyTpl
+                    }">
+                </ng-container>
+            </div>
+        </div>
+        <div class="  col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.payslip">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                            context: {
+                    card_header: 'Payslip',
+                    card_headerIcon: 'pi-receipt',
+                    card_bodyTpl: payslipBodyTpl
+                    }">
+                </ng-container>
+            </div>
+        </div>
+        <div class="  col-lg-4 col-md-6 col-sm-12  mb-4" *ngIf="dashboardConfigs.identificationNumbers">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                            context: {
+                    card_header: 'Identification Numbers',
+                    card_headerIcon: 'pi-receipt',
+                    card_bodyTpl: identificationBodyTpl
+                    }">
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.bankAccounts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Bank Accounts',
+                            card_headerIcon: 'pi-building-columns',
+                            card_bodyTpl: bankBodyTpl
+                        }">
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class="  col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+        <div class=" col-lg-4 col-md-6 col-sm-12 mb-4" *ngIf="dashboardConfigs.personalContacts">
+            <div class="card">
+                <ng-container *ngTemplateOutlet="customPanel;
+                        context: {
+                            card_header: 'Personal Contacts',
+                            card_headerIcon: 'pi-users',
+                            card_bodyTpl: personalContacts
+                        }">
+
+                </ng-container>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #customPanel let-header="card_header" let-headerIcon="card_headerIcon" let-refresh="refresh"
+    let-create="create" let-data="data" let-bodyTpl="card_bodyTpl">
+    <p-panel [toggleable]="true" collapseIcon="pi pi-chevron-down" expandIcon="pi pi-chevron-up"
+        [collapsed]="isAllPanelCollapsed">
+        <ng-template #header>
+            <div class="d-flex align-items-center gap-2">
+                <i class="pi fs-5 text-primary me-2" [ngClass]="headerIcon"></i>
+                <span class="font-bold">{{header}}</span>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="icons">
+            <ng-container *ngTemplateOutlet="panelIconTpl;">
+            </ng-container>
+        </ng-template>
+        <ng-container>
+            <ng-container *ngTemplateOutlet="bodyTpl;"></ng-container>
+        </ng-container>
+
+    </p-panel>
+</ng-template>
+
+<!-- icons -->
+<ng-template #panelIconTpl>
+    <button class="header-btn p-panel-header-icon p-link">
+        <i class="pi pi-sync"></i>
+    </button>
+    <button class="header-btn p-panel-header-icon p-link ms-2">
+        <i class="pi pi-plus"></i>
+    </button>
+</ng-template>
+
+
+<ng-template #leaveBodyTpl>
+    <h5>LEAVE BODY </h5>
+</ng-template>
+
+<ng-template #payslipBodyTpl>
+    <h5>PAYSLIP BODY</h5>
+</ng-template>
+
+<ng-template #identificationBodyTpl>
+    <h5>dentification Numbers Body</h5>
+</ng-template>
+
+<ng-template #bankBodyTpl>
+    <h5>BANK ACCOUNTS BODY</h5>
+</ng-template>
+
+<ng-template #personalContacts>
+    <h5>PERSONAL CONTACTS BODY</h5>
+</ng-template>

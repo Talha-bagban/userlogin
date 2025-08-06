@@ -1,0 +1,30 @@
+.container {
+    margin-top: 100px;
+}
+
+.card {
+    box-shadow: 0 4px 8px rgb(135 184 255 / 38%);
+    border-color: #d2e5ff;
+}
+.bg-login{
+   background-image: url('/imgs/bg-login2.jpg');
+  background-size: cover;
+  background-position: center;
+  
+}
+.bg-login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3); // Semi-transparent dark overlay
+  backdrop-filter: blur(3px); // Optional blur for a frosted effect
+  z-index: 0;
+}
+.login-card{
+    width: 400px;
+    border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.card-body{
+    padding: 20px 25px;
+}

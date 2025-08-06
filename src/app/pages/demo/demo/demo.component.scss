@@ -1,0 +1,42 @@
+button.header-btn.p-panel-header-icon.p-link {
+    border: none;
+    background: none;
+    border-radius: 50%;
+}
+.card .p-panel-content {
+    --p-panel-background: #fafafa;
+    padding-top: 1em;
+    border-top: 1px solid rgba(0, 0, 0, 0.175);
+}
+::ng-deep .config{
+       background-color: var(--secondary-bg-color);
+    border-color: var(--secondary-bg-color);
+}   
+::ng-deep .config_radioBtn.p-toggleswitch.p-toggleswitch-checked .p-toggleswitch-slider{
+    background-color: var(--primary-bg-color);
+}
+.card {
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+span.font-bold {
+    font-size: 14px;
+}
+.expanbtn   {
+    background-color: transparent;
+    border-color: var(--secondary-bg-color);
+    color: var(--secondary-bg-color);
+}
+.btn-successs{
+    background-color: transparent;
+    border-color: var(--contras-bg-color);
+    color: var(--contras-bg-color);
+}
+.card.shadow {
+    background-color: #f6f6f6;
+}

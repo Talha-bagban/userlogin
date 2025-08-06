@@ -1,0 +1,50 @@
+
+<div class="approval-form p-3 m-3">
+    <h2 class="mb-4">Approval works!</h2>
+    <app-dynamic-form-component [fields]="formFields"
+        (formSubmit)="onDynamicFormSubmit($event)"></app-dynamic-form-component>
+</div>
+<!-- <form class="m-4" [formGroup]="dynamicForm" (ngSubmit)="onSubmit()">
+    <h2>Approval works!</h2>
+    <hr>
+    <div class="row">
+        <div *ngFor="let field of formFields" [ngClass]="field.class ? field.class : '' " class="mb-3">
+
+            <label *ngIf="field.type !== 'checkbox'">{{ field.label }}</label>
+
+            <input
+                *ngIf="field.type === 'text' || field.type === 'email' || field.type === 'password' || field.type === 'date'"
+                [type]="field.type" [formControlName]="field.name" class="form-control" />
+
+            <select *ngIf="field.type === 'select'" [formControlName]="field.name" class="form-select">
+                <option value="">Select {{ field.label }}</option>
+                <option *ngFor="let option of field.options" [value]="option">{{ option }}</option>
+            </select>
+
+            <div *ngIf="field.type === 'radio'" class="ngradio">
+                <div *ngFor="let option of field.options">
+                    <input type="radio" [formControlName]="field.name" [value]="option"/>
+                    {{ option }}
+                </div>
+            </div>
+
+            <div *ngIf="field.type === 'checkbox'">
+                <input type="checkbox" [formControlName]="field.name" />
+                <label>{{ field.label }}</label>
+            </div>
+
+            <textarea *ngIf="field.type === 'textarea'" [formControlName]="field.name" class="form-control"></textarea>
+
+            <div *ngIf="dynamicForm.get(field.name)?.invalid && dynamicForm.get(field.name)?.touched"
+                class="text-danger">
+                {{ field.label }} is required.
+            </div>
+
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="dynamicForm.invalid">Submit</button>
+
+</form>
+
+<pre>{{ dynamicForm.value | json }}</pre> -->

@@ -1,0 +1,16 @@
+export enum FormControlType {
+    text = 'text',
+    multiSelect = 'multiSelect',
+    singleSelect = 'singleSelect',
+    password = 'password',
+    number = 'number',
+    checkbox = 'checkbox',
+    radio = 'radio',
+    datePicker = 'datePicker',
+    dateRangePicker = 'dateRangePicker',
+    monthPicker = 'monthPicker',
+    dateTimePicker = 'dateTimePicker',
+    textarea = 'textarea',
+    uploader = 'uploader',
+    mobile = 'mobile',
+}

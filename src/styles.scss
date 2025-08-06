@@ -1,0 +1,55 @@
+@import "primeicons/primeicons.css";
+
+@font-face {
+    font-family: "MyFonts";
+    src: url("./assets/fonts/Bungee/Bungee-Regular.ttf");
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --footer-height: 4vh;
+}
+
+body {
+    --primary-admin-color: linear-gradient(180deg, #1E3C72 0%, #2A5298 100%);
+    --footer-bg-color: linear-gradient(-2deg, #1E3C72 0%, #2A5298 100%);
+    --primary-bg-color: #1b3c73;
+    --secondary-bg-color: #5f80a2;
+     --third-bg-color: #1e3a5f;
+     --contras-bg-color: #10b981;
+
+    &.change_bg {
+        --primary-admin-color: linear-gradient(180deg, #541e72 0%, #632a98 100%);
+        --footer-bg-color: linear-gradient(-2deg, #541e72 0%, #632a98 100%);
+        --primary-bg-color: #541b73;
+        --secondary-bg-color: #975fa2;
+        --third-bg-color: #521e5f;
+         --contras-bg-color: #10b981;
+    }
+}
+
+i.text-primary,
+.p-panel-header .pi {
+    color: #5f80a2 !important;
+}
+
+
+.container-fluid.inner-curv::-webkit-scrollbar {
+    width: 8px;
+}
+
+.container-fluid.inner-curv::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 8px;
+}
+
+.container-fluid.inner-curv::-webkit-scrollbar-thumb {
+    background-color: #999;
+    border-radius: 8px;
+    border: 2px solid #f1f1f1;
+}
+
+.container-fluid.inner-curv::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}

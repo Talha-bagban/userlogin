@@ -1,0 +1,158 @@
+<!-- <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">LOGO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <button class="btn" style="background-color: #a3c8c8;" (click)="onLogout()">Log-Out</button>
+                </form>
+            </div>
+        </div>
+    </nav> -->
+<div class="container-fluid d-flex p-0">
+    <div class="nav">
+        <div class="d-flex flex-column flex-shrink-0 p-3 pe-0 dd">
+            <a href="/dashboard" class="d-flex align-items-center text-white text-decoration-none">
+                <span class="logo">BTC</span>
+            </a>
+            <hr class="mt-2 mb-4" style="color: #a2a2a2;border-top: 1px solid;">
+            <div class="ss" style="overflow-y: scroll;scrollbar-width: none;">
+                <ul class="nav nav-pills flex-column mb-auto">
+                    <li class="nav-item">
+                        <a routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" routerLink="dashboard"
+                            class="nav-link text-white">
+
+                            <i class="pi pi-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLinkActive="active" routerLink="approval" class="nav-link text-white">
+
+                            <i class="pi pi-file-check"></i> Approval   
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLinkActive="active" routerLink="profile" class="nav-link text-white">
+
+                            <i class="pi pi-user"></i> Profile
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLinkActive="active" routerLink="Products" class="nav-link text-white">
+
+                            <i class="pi pi-cloud-upload"></i> Products
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLinkActive="active" class="nav-link text-white">
+
+                            <i class="pi pi-briefcase"></i> Leave
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLinkActive="active" class="nav-link text-white">
+
+                            <i class="pi pi-building-columns"></i> Bank
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLinkActive="active" class="nav-link text-white">
+
+                            <i class="pi pi-user-edit"></i> HR
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLinkActive="active" class="nav-link text-white">
+
+                            <i class="pi pi-calendar-clock"></i> Overtime
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLinkActive="active" class="nav-link text-white">
+
+                            <i class="pi pi-shield"></i> Claim
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLinkActive="active" class="nav-link text-white">
+
+                            <i class="pi pi-list-check"></i> Declaration
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLinkActive="active" class="nav-link text-white">
+
+                            <i class="pi pi-wallet"></i> Loan
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLinkActive="active" class="nav-link text-white">
+
+                            <i class="pi pi-building-columns"></i> Bank
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLinkActive="active" class="nav-link text-white">
+
+                            <i class="pi pi-calendar-clock"></i> overtime
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLinkActive="active" class="nav-link text-white">
+
+                            <i class="pi pi-file-edit"></i> HR
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLinkActive="active" class="nav-link text-white">
+
+                            <i class="pi pi-ticket"></i> Visitor
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <hr style="color: #a2a2a2;border-top: 1px solid;">
+            <div class="dropdown">
+                <a class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="https://github.com/mdo.png" alt="" width="32" height="32" class="rounded-circle me-2">
+                    <strong>Logout</strong>
+                </a>
+            </div>
+        </div>
+
+    </div>
+    <div class="main-content bg-light w-100">
+        <div class="header text-white d-flex align-items-center justify-content-end">
+            <span class="me-2"></span>
+             <i class="pi pi-moon me-2"></i> 
+            <p-toggleswitch class="d-flex" [(ngModel)]="change_bg" (onChange)="toggleTheme()"/>
+        </div>
+        <div class="bg-curv">
+            <div class="curv">
+                <div class="inner-curv">
+                    <router-outlet></router-outlet>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<div class="footer text-white d-flex align-items-center justify-content-end">footer</div>

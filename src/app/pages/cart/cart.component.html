@@ -1,0 +1,22 @@
+<p>cart works!</p>
+
+<h2>Your Cart</h2>
+
+<div *ngIf="(cart$ | async)?.length; else empty">
+  <div *ngFor="let item of cart$ | async" class="d-flex justify-content-between mb-1">
+    <span>{{ item.name }} - ₹{{ item.price }}</span>
+    <button class="btn btn-sm btn-danger" (click)="remove(item.id)">Remove</button>
+  </div>
+
+  <hr />
+  <div class="d-flex justify-content-between">
+    <strong>Total:</strong>
+    ₹{{ getTotal() }}
+  </div>
+
+  <button class="btn btn-warning mt-2" (click)="clear()">Clear Cart</button>
+</div>
+
+<ng-template #empty>
+  <p>Your cart is empty.</p>
+</ng-template>
